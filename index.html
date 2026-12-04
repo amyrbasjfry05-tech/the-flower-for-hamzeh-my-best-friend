@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لیگ زبان انگلیسی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ede7fb;--card:#fff;--ink:#1d0f45;--mut:#51447a;--line:#b9a6ea;--acc:#5b21b6;--accink:#fff;--blue:#1749c9;--soft:#e4dafc;--ok:#067336;--bad:#b3142b;--warn:#855400;
+--c0:#2a78d6;--c1:#1baf7a;--c2:#eda100;--c3:#008300;--c4:#4a3aa7;--c5:#e34948}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Vazirmatn,Tahoma,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:auto}
+h1{font-size:19px;margin:0;font-weight:800;margin-inline-end:auto}
+h2{font-size:20px;margin:0 0 10px;color:var(--blue)}h3{font-size:15px;margin:0 0 6px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:8px auto 0}
+nav button{white-space:nowrap;border:0;background:none;color:var(--mut)}
+nav button.on{background:var(--soft);color:var(--ink);font-weight:800}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.grid>.card{margin:0}.grid{margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 12px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.ans button.pri:disabled,.danger.on:disabled{opacity:1}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.good{border-color:var(--ok);color:var(--ok);font-weight:600}.danger{border-color:var(--bad);color:var(--bad)}
+.on{background:var(--soft);border-color:var(--acc)}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:2px}label>*{color:var(--ink)}
+input[type=number]{width:90px}textarea{width:100%;min-height:150px}
+.ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
+.mut{color:var(--mut);font-size:13px}.warn{color:var(--warn);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:6px}
+.cards{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.luck{width:110px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;background:var(--acc);color:var(--accink);border-radius:14px;border:0}
+.luck:hover{transform:translateY(-4px)}
+.secret{width:100%;min-height:100px;border:2px dashed var(--acc);font-size:15px;user-select:none;touch-action:none;-webkit-user-select:none}
+.secret b{font-size:38px;display:block;direction:ltr}
+.timer{font-size:88px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2;direction:ltr}
+.timer.low{color:var(--bad)}.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.badge{display:inline-block;background:var(--soft);border-radius:20px;padding:0 10px;font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}th{font-size:14px;color:var(--mut)}td.name{text-align:right}
+.q{font-size:25px;font-weight:600;white-space:pre-wrap}.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr;margin:14px 0}
+.opt{border:2px solid var(--line);border-radius:12px;padding:12px 16px;font-size:20px;text-align:left}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.ans{display:flex;gap:6px;direction:ltr}.ans button{width:42px;font-weight:800}
+#modal,#board{position:fixed;inset:0;z-index:20;display:none}
+#modal{background:#0008;align-items:center;justify-content:center;padding:20px}#modal .card{max-width:420px;width:100%}
+#board{background:var(--bg);overflow:auto;padding:3vw}#board table{font-size:clamp(18px,2.6vw,36px)}#board th{font-size:.7em}
+#chart{position:relative;direction:ltr}#chart svg{display:block;width:100%;height:auto}
+#tip{position:absolute;display:none;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;direction:rtl;box-shadow:0 4px 14px #0003;min-width:150px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.timer{font-size:64px}}
+header{background:linear-gradient(100deg,#4c1d95,#6d28d9 55%,#1d4ed8);color:#fff;border:0}
+header .mut,header label{color:#fff}header select,header .top button{background:#fff;color:#4c1d95;font-weight:600}
+nav button{color:#fff}nav button.on{background:#fff;color:#4c1d95}header button:focus-visible,header select:focus-visible{outline-color:#fff}
+th{background:var(--soft);color:var(--ink)}.timer{color:var(--acc)}.timer.low{color:var(--bad)}.bar i{background:var(--blue)}
+.luck{background:linear-gradient(145deg,#6d28d9,#1d4ed8);color:#fff}
+.luck b{font-size:26px}.luck small{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1>🏆 لیگ زبان انگلیسی</h1><span id="save" class="mut"></span>
+<label style="flex-direction:row;align-items:center;gap:8px">جلسه <select id="session"><option value="1">اول</option><option value="2">دوم</option><option value="3">سوم</option></select></label>
+<button data-a="board">📺 نمایش جدول</button></div>
+<nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div id="board"></div>
+<div id="modal"><div class="card"><p id="mtext"></p><div class="row"><button class="pri" id="myes">بله</button><button id="mno">انصراف</button></div></div></div>
+<script>
+const KEY='english-league-v1';
+const LV={easy:'آسان',medium:'متوسط',hard:'سخت'}, LVS=Object.keys(LV);
+const QT={grammar:'گرامر',vocab:'واژگان',reading:'درک مطلب'};
+const GAME={draw:'نقاشی',mime:'پانتومیم',quiz:'چهارگزینه‌ای',penalty:'جریمه',manual:'اصلاح دستی'};
+const DRAW_VER=2;
+const drawWords=()=>({easy:'Camera,Bicycle,Plane,Train,Mountain,River,Clock,Telephone,Computer,Chair,Door'.split(','),medium:'Angry guy,Suitcase,Passport,Gift,Bag,Ticket,Scarf,Shirt,Bridge'.split(','),hard:'Take off,Exchange money,Map of the country,Trip,Land'.split(',')});
+const MIME_VER=2;
+const mimeWords=()=>({easy:['Reading a book','Climbing the mountain','Taking pictures','An angry person'],medium:['Carrying a bag / carrying a suitcase','Talking on the phone','Working with a laptop'],hard:['Exchanging money','Missing a bus','Slipping in the class','Losing a key']});
+const mimeTiming={tEasy:90,tMedium:90,tHard:90,bonus:10,bonusWithin:60};
+const SQ=[
+['easy','grammar','She ___ to school every day.','go','goes','going','gone',1],
+['easy','vocab','What is the opposite of "expensive"?','cheap','heavy','rich','fast',0],
+['easy','grammar','There ___ two cats on the sofa.','is','am','are','be',2],
+['easy','vocab','You use an ___ when it is raining.','envelope','umbrella','oven','engine',1],
+['medium','grammar','If it rains tomorrow, we ___ at home.','stayed','would stay','will stay','staying',2],
+['medium','grammar','I have lived here ___ 2019.','for','since','from','during',1],
+['medium','vocab','Which word is closest in meaning to "huge"?','tiny','enormous','narrow','quiet',1],
+['medium','reading','"Sara missed the bus, so she walked to work. She arrived twenty minutes late."\nWhy was Sara late?','She woke up at noon.','Her car broke down.','She missed the bus and walked.','She was on holiday.',2],
+['hard','grammar','By the time we arrived, the film ___.','already started','has already started','had already started','was already start',2],
+['hard','vocab','A "meticulous" person is very ___.','careless','careful about details','talkative','generous',1],
+['hard','grammar','Hardly ___ the house when the phone rang.','I had left','had I left','I left','did I have left',1],
+['hard','reading','"Although the new library is smaller than the old one, it attracts more visitors, largely because it stays open late."\nWhat mainly explains the higher number of visitors?','Its size','Its longer opening hours','Its older books','Its lower prices',1]
+].map((a,i)=>({id:'s'+i,level:a[0],type:a[1],q:a[2],o:a.slice(3,7),a:a[7]}));
+const ROSTER=[['سلیمانی','پورحقانی','یزدانی‌پور'],['محلوجی','شمشیر','غیور'],['موسویان','منعمیان','امیرپویا سلطانی'],['آزادی','اکبری','سلطانی'],['رمضان','مانیان','سعیدی'],['رضایی','جهانبخش','الماسی']];
+const fresh=()=>({updatedAt:0,session:1,drawVer:DRAW_VER,mimeVer:MIME_VER,drawHard40:true,
+teams:ROSTER.map(r=>({name:'تیم '+r[0],players:r.slice()})),
+events:[],used:{},turn:{draw:null,mime:null,quiz:null},
+words:{draw:drawWords(),
+mime:mimeWords()},
+questions:SQ.slice(),
+cfg:{draw:{easy:10,medium:20,hard:40,time:60,bonus:5,bonusWithin:30},mime:{easy:20,medium:35,hard:50,...mimeTiming,tripleTotal:100,tripleTime:100},quiz:{easy:10,medium:20,hard:30,tEasy:30,tMedium:45,tHard:60},outside:10}});
+let S=fresh(), tab='teams', pick={draw:{},mime:{},quiz:{level:'',type:''}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.teams)S=d}catch(e){}
+const fillRoster=()=>{if(S.teams.every(t=>t.players.every(p=>!p)))S.teams=fresh().teams};
+const migrate=()=>{fillRoster();if(S.drawVer!==DRAW_VER){S.words.draw=drawWords();for(const k in S.used)if(k.startsWith('draw|'))delete S.used[k];S.turn.draw=null;S.drawVer=DRAW_VER}if(S.mimeVer!==MIME_VER){S.words.mime=mimeWords();for(const k in S.used)if(k.startsWith('mime|'))delete S.used[k];S.turn.mime=null;Object.assign(S.cfg.mime,mimeTiming);S.mimeVer=MIME_VER}if(!S.drawHard40){S.cfg.draw.hard=40;S.drawHard40=true}S.sound={tick:true,music:true}};
+migrate();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>Number(n).toLocaleString('fa',{useGrouping:false});
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const tname=i=>esc(S.teams[i].name||'تیم '+fa(i+1));
+const dot=i=>`<span class="dot" style="background:var(--c${i})"></span>`;
+const pname=(t,p)=>esc(S.teams[t].players[p]||'بازیکن '+fa(p+1));
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Date.now().toString(36)+rnd(1e6).toString(36);
+
+/* ---------- storage ---------- */
+let cloud=null,cloudReady=false,writing=false,dirty=false,saveT=null,localOk=true;
+function status(){$('#save').textContent=cloud?(writing||dirty?'در حال ذخیره…':'✓ ذخیره شد (آنلاین)'):localOk?'✓ ذخیره روی این دستگاه':'⚠ ذخیره خودکار کار نمی‌کند؛ پشتیبان بگیرید'}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));localOk=true}catch(e){localOk=false}dirty=true;clearTimeout(saveT);saveT=setTimeout(push,900);status()}
+async function push(){if(!cloud||!cloudReady||writing||!dirty)return;writing=true;dirty=false;status();let fail=false;
+ try{await cloud.set({json:JSON.stringify(S),updatedAt:S.updatedAt})}catch(e){fail=true}
+ writing=false;if(fail){$('#save').textContent='⚠ ذخیره آنلاین ناموفق؛ نسخه محلی نگه داشته شد';return}status();if(dirty)push()}
+(async()=>{try{if(!window.claude)return;const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;
+ const ref=db.doc('data/users/'+(await user.id())+'/league');const snap=await ref.get();
+ const data=snap&&(typeof snap.data==='function'?snap.data():snap.data);
+ cloud=ref;cloudReady=true;
+ if(data&&data.json&&data.updatedAt>S.updatedAt){S=JSON.parse(data.json);migrate();syncDraw();syncMime();try{localStorage.setItem(KEY,data.json)}catch(e){}render()}
+ else if(S.updatedAt){dirty=true;push()}
+ status()}catch(e){cloud=null;status()}})();
+
+/* ---------- ui helpers ---------- */
+function ask(text,yes){$('#mtext').textContent=text;$('#modal').style.display='flex';$('#mno').hidden=!yes;$('#myes').textContent=yes?'بله':'باشه';
+ $('#myes').onclick=()=>{$('#modal').style.display='none';yes&&yes()};$('#mno').onclick=()=>$('#modal').style.display='none'}
+let actx=null;
+function beep(f,d){try{actx=actx||new AudioContext();actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+const opt=(v,l,sel)=>`<option value="${v}"${String(v)===String(sel)?' selected':''}>${l}</option>`;
+const sel=(key,items,val,label)=>`<label>${label}<select data-c="${key}">${items.map(x=>opt(x[0],x[1],val)).join('')}</select></label>`;
+
+/* ---------- timer ---------- */
+const newTimer=sec=>({dur:sec,left:sec*1000,end:null,started:false});
+const left=t=>Math.max(0,t.end?t.end-Date.now():t.left);
+function tstart(t){if(left(t)<=0)return;t.end=Date.now()+left(t);t.started=true;beep(660,.12)}
+function tpause(t){t.left=left(t);t.end=null}
+function timerHTML(g,t){const l=left(t),s=Math.ceil(l/1000);return `<div class="timer ${s<=10?'low':''}" id="tm">${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}</div><div class="bar"><i id="tb" style="width:${l/t.dur/10}%"></i></div>
+<div class="row" style="justify-content:center">${l<=0?'<b class="warn">⏰ زمان تمام شد</b>':t.end?`<button data-a="pause" data-g="${g}">⏸ توقف</button>`:`<button class="pri" data-a="start" data-g="${g}">▶ ${t.started?'ادامه':'شروع زمان'}</button>`}</div>`}
+let master=null,step=0,nextNote=0,lastSec=null;
+function unlockAudio(){try{actx=actx||new AudioContext();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function tone(f,at,d,vol,type,out){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(out||actx.destination);o.start(at);o.stop(at+d+.02)}
+const MELODY=[220,330,440,523,440,330,220,330,175,262,349,440,349,262,175,262,196,294,392,494,392,294,196,294,165,247,330,415,330,247,165,247];
+function stopMusic(){if(master){master.disconnect();master=null}}
+function playMusic(){if(!actx)return;if(!master){master=actx.createGain();master.connect(actx.destination);nextNote=actx.currentTime+.05;step=0}
+ if(nextNote<actx.currentTime)nextNote=actx.currentTime+.05;
+ while(nextNote<actx.currentTime+.6){const f=MELODY[step%MELODY.length];tone(f,nextNote,.24,.045,'triangle',master);if(step%8===0)tone(f/2,nextNote,1.6,.06,'sine',master);step++;nextNote+=.25}}
+setInterval(()=>{let running=null;for(const g of ['draw','mime','quiz']){const T=S.turn[g];if(!T||!T.timer||!T.timer.end)continue;const t=T.timer,l=left(t),s=Math.ceil(l/1000);
+ if(l<=0){tpause(t);stopMusic();beep(300,.9);timeUp(g);save();if(tab===g)render();continue}
+ if(!running||g===tab)running={g,s};
+ if(tab===g&&$('#tm')){$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#tm').classList.toggle('low',s<=10);$('#tb').style.width=(l/t.dur/10)+'%'}}
+ if(!running){lastSec=null;stopMusic();return}
+ if(S.sound.music)playMusic();else stopMusic();
+ const key=running.g+running.s;if(S.sound.tick&&actx&&key!==lastSec){const last=running.s<=10;tone(running.s%2?1500:1100,actx.currentTime,.06,last?.35:.2,'square');if(running.s<=5)tone(880,actx.currentTime+.5,.08,.2,'sine')}lastSec=key},100);
+
+/* ---------- scoring ---------- */
+function add(game,team,points,note,extra){S.events.push({id:uid(),ts:Date.now(),session:+S.session,game,team:+team,points,note,...extra})}
+function totals(){const r=S.teams.map((_,i)=>({i,total:0,s:[0,0,0],g:{draw:0,mime:0,quiz:0,penalty:0,manual:0}}));
+ for(const e of S.events){const x=r[e.team];x.total+=e.points;x.s[e.session-1]+=e.points;x.g[e.game]+=e.points}
+ r.sort((a,b)=>b.total-a.total||a.i-b.i);r.forEach((x,k)=>x.rank=k&&r[k-1].total===x.total?r[k-1].rank:k+1);return r}
+function standings(full){const r=totals();return `<div class="scroll"><table><tr><th>رتبه</th><th>تیم</th><th>جلسه ۱</th><th>جلسه ۲</th><th>جلسه ۳</th>${full?'<th>نقاشی</th><th>پانتومیم</th><th>تست</th><th>جریمه</th><th>اصلاح</th>':''}<th>مجموع</th></tr>
+${r.map(x=>`<tr><td>${S.events.length&&x.rank===1?'🥇':fa(x.rank)}</td><td class="name">${dot(x.i)}${tname(x.i)}</td>${x.s.map(v=>`<td>${fa(v)}</td>`).join('')}${full?['draw','mime','quiz','penalty','manual'].map(k=>`<td>${fa(x.g[k])}</td>`).join(''):''}<td><b>${fa(x.total)}</b></td></tr>`).join('')}</table></div>`}
+const turnCount=(game,team,session)=>new Set(S.events.filter(e=>e.game===game&&e.team===team&&(!session||e.session===session)).map(e=>e.turn)).size;
+const playerCount=(game,t,p)=>S.events.filter(e=>e.game===game&&e.team===t&&e.player===p).length;
+const nextTeams=game=>S.teams.map((_,i)=>i).sort((a,b)=>turnCount(game,a,+S.session)-turnCount(game,b,+S.session)||turnCount(game,a)-turnCount(game,b)||a-b);
+const nextPlayer=(game,t)=>[0,1,2].sort((a,b)=>playerCount(game,t,a)-playerCount(game,t,b)||a-b)[0];
+function balance(game){return `<div class="card"><h3>تعداد نوبت‌ها در این جلسه</h3><div class="row">${S.teams.map((_,i)=>`<span class="badge">${dot(i)}${tname(i)}: ${fa(turnCount(game,i,+S.session))}</span>`).join('')}</div></div>`}
+function takeWord(g,lv){const pool=S.words[g][lv].filter(w=>!S.used[g+'|'+w.toLowerCase()]);if(!pool.length)return null;const w=pool[rnd(pool.length)];S.used[g+'|'+w.toLowerCase()]=1;return w}
+const noWord=(g,lv)=>ask(`کلمه استفاده‌نشده‌ای در سطح «${LV[lv]}» ${GAME[g]} نمانده است. کارت دیگری انتخاب کنید یا در بخش «کلمات و سؤالات» کلمه اضافه کنید.`);
+const luck=(g,slot,order,need=1)=>`<div class="cards">${order.map((lv,k)=>[lv,k]).sort((a,b)=>LVS.indexOf(a[0])-LVS.indexOf(b[0])).map(([lv,k])=>{const empty=S.words[g][lv].filter(w=>!S.used[g+'|'+w.toLowerCase()]).length<need;return `<button class="luck" data-a="card" data-g="${g}" data-s="${slot}" data-k="${k}" ${empty?'disabled':''}><b>${LV[lv]}</b><small>${empty?'کلمه تمام شده':fa(S.cfg[g][lv])+' امتیاز'}</small></button>`}).join('')}</div>`;
+const secret=words=>`<button class="secret" data-secret="${esc(words.join('\n'))}">👁 برای دیدن کلمه نگه دارید<br><span class="mut">فقط بازیکن اجراکننده صفحه را ببیند</span></button>`;
+const sessionTag=T=>T.session!==+S.session?`<p class="warn">این نوبت در جلسه ${fa(T.session)} شروع شده و برای همان جلسه ثبت می‌شود.</p>`:'';
+
+/* ---------- live score recording ---------- */
+function upsert(id,ev){const i=S.events.findIndex(e=>e.id===id);if(!ev){if(i>=0)S.events.splice(i,1)}else if(i>=0)S.events[i]={...ev,id,ts:S.events[i].ts};else S.events.push({...ev,id,ts:Date.now()})}
+function syncDraw(){const T=S.turn.draw;if(!T)return;T.teams.forEach((tm,k)=>{const r=T.res[k],p=T.picks[T.shared?0:k];upsert(T.id+'-'+k,r&&{session:T.session,game:'draw',team:tm,player:T.players[k],turn:T.id,points:r.points,violation:r.violation,note:`${p.word} (${LV[p.level]}) — ${r.label}`})})}
+function syncMime(){const T=S.turn.mime;if(!T||!T.words)return;const n=T.ok.filter(Boolean).length,over=T.timer.started&&left(T.timer)<=0;
+ upsert(T.id,(n||T.cheat||over)&&{session:T.session,game:'mime',team:T.team,player:T.player,turn:T.id,violation:!!T.cheat,points:T.cheat?0:mimeWordPts(T,n)+mimeBonus(T),note:`${T.words.join(', ')} (${LV[T.level]}) — ${T.cheat?(T.cheat==='cp'?'تقلب اجراکننده':'تقلب حدس‌زننده‌ها'):fa(n)+' از '+fa(T.mode)+' درست'+(mimeBonus(T)?' (با جایزه سرعت)':'')}`})}
+function timeUp(g){if(g==='draw'){const T=S.turn.draw;T.res.forEach((r,k)=>{if(!r)T.res[k]={points:0,label:'حدس نزدند'}});syncDraw()}if(g==='mime')syncMime()}
+
+/* ---------- views ---------- */
+const V={};
+V.teams=()=>`<div class="card"><h2>ثبت‌نام تیم‌ها و بازیکنان</h2><p class="mut">۶ تیم سه‌نفره. تغییرها خودکار ذخیره می‌شوند. پیشنهاد ترتیب اجرا: ۱) تیم‌ها ۲) کلمات و سؤالات ۳) آیتم‌های بازی.</p></div><div class="grid">${S.teams.map((t,i)=>`<div class="card"><h3>${dot(i)}تیم ${fa(i+1)}</h3><label>نام تیم<input data-team="${i}" value="${esc(t.name)}"></label>${t.players.map((p,j)=>`<label>بازیکن ${fa(j+1)}<input data-team="${i}" data-p="${j}" value="${esc(p)}" placeholder="نام و نام خانوادگی"></label>`).join('')}</div>`).join('')}</div>`;
+
+V.draw=()=>{const T=S.turn.draw,c=S.cfg.draw;
+ if(!T){const P=pick.draw,n=nextTeams('draw');P.a??=n[0];P.b??=n[1];P.pa??=nextPlayer('draw',+P.a);P.pb??=nextPlayer('draw',+P.b);
+  const teams=S.teams.map((_,i)=>[i,tname(i)]),pl=t=>[0,1,2].map(j=>[j,pname(t,j)]);
+  return `<div class="card"><h2>🎨 نوبت جدید نقاشی</h2><div class="row">${sel('draw.a',teams,P.a,'تیم اول')}${sel('draw.pa',pl(P.a),P.pa,'نقاش')}</div><div class="row">${sel('draw.b',teams,P.b,'تیم دوم')}${sel('draw.pb',pl(P.b),P.pb,'نقاش')}</div>
+  <button class="pri" data-a="newdraw">ساخت نوبت و چیدن کارت‌ها</button><p class="mut">تیم‌ها و نقاش‌هایی که نوبت کمتری داشته‌اند از پیش انتخاب می‌شوند.</p></div>${balance('draw')}`}
+ const ready=T.picks.every(p=>p.word),t=T.timer,over=left(t)<=0;
+ const cardBox=T.picks.map((p,k)=>{const who=T.shared?'کارت مشترک (یکی از نقاش‌ها انتخاب کند)':`${dot(T.teams[k])}${tname(T.teams[k])} — ${pname(T.teams[k],T.players[k])}`;
+  return `<div class="card"><h3>${who}</h3>${p.word?`<p><span class="badge">${LV[p.level]} · ${fa(c[p.level])} امتیاز</span></p>${secret([p.word])}${!t.started?`<div class="row"><button data-a="swap" data-g="draw" data-s="${k}">تعویض کلمه</button></div>`:''}`:luck('draw',k,p.order)}</div>`}).join('');
+ return `${sessionTag(T)}<div class="grid">${cardBox}</div>${ready?`<div class="card">${timerHTML('draw',t)}</div><div class="grid">${T.teams.map((tm,k)=>{const r=T.res[k],lv=T.picks[T.shared?0:k].level;
+  return `<div class="card"><h3>${dot(tm)}${tname(tm)}</h3><p class="mut">نقاش: ${pname(tm,T.players[k])} · ${LV[lv]}</p>${r?`<p><b>${r.label}</b> — ${fa(r.points)} امتیاز</p><button data-a="undo" data-k="${k}">برگرداندن</button>`:`<div class="row"><button class="good" data-a="guess" data-k="${k}" ${!t.started||over?'disabled':''}>✓ درست حدس زدند</button><button data-a="dres" data-k="${k}" data-r="fail">حدس نزدند</button></div><div class="row"><button class="danger" data-a="dres" data-k="${k}" data-r="cp">تقلب نقاش</button><button class="danger" data-a="dres" data-k="${k}" data-r="cg">تقلب حدس‌زننده‌ها</button></div>`}</div>`}).join('')}</div>`:'<p class="mut">پس از انتخاب کارت‌ها تایمر نمایش داده می‌شود.</p>'}
+ <p class="mut">✓ امتیاز هر تیم به محض ثبت نتیجه در جدول و نمودار حساب می‌شود.</p><div class="row"><button class="pri" data-a="savedraw" ${ready&&T.res.every(Boolean)?'':'disabled'}>پایان نوبت و دیدن جدول</button><button class="danger" data-a="cancel" data-g="draw">لغو نوبت</button></div>`};
+
+const mimeWordPts=(T,k)=>{const total=S.cfg.mime[T.level]*(T.mode===3?S.cfg.mime.tripleTotal/100:1);return Math.round(total*k/T.mode)};
+const mimeBonus=T=>!T.cheat&&T.ok.every(Boolean)&&Math.max(...T.okAt)<=S.cfg.mime.bonusWithin?S.cfg.mime.bonus:0;
+V.mime=()=>{const T=S.turn.mime,c=S.cfg.mime;
+ if(!T){const P=pick.mime;P.t??=nextTeams('mime')[0];P.p??=nextPlayer('mime',+P.t);P.mode??=1;
+  return `<div class="card"><h2>🎭 نوبت جدید پانتومیم</h2><div class="row">${sel('mime.t',S.teams.map((_,i)=>[i,tname(i)]),P.t,'تیم')}${sel('mime.p',[0,1,2].map(j=>[j,pname(P.t,j)]),P.p,'اجراکننده')}${sel('mime.mode',[[1,'یک کلمه'],[3,'سه کلمه در یک نوبت']],P.mode,'مدل اجرا')}</div><button class="pri" data-a="newmime">چیدن کارت‌ها</button><p class="mut">برای عدالت، در هر دور مدل اجرا برای همه تیم‌ها یکسان باشد.</p></div>${balance('mime')}`}
+ const head=`<h2>${dot(T.team)}${tname(T.team)} — ${pname(T.team,T.player)} <span class="badge">${T.mode===1?'یک کلمه':'سه کلمه'}</span></h2>`;
+ if(!T.words)return `${sessionTag(T)}<div class="card">${head}<p>اجراکننده یک کارت انتخاب کند:</p>${luck('mime',0,T.order,T.mode)}</div><button class="danger" data-a="cancel" data-g="mime">لغو نوبت</button>`;
+ const n=T.ok.filter(Boolean).length,bonus=mimeBonus(T),pts=T.cheat?0:mimeWordPts(T,n)+bonus,over=left(T.timer)<=0;
+ return `${sessionTag(T)}<div class="card">${head}<p><span class="badge">${LV[T.level]} · حداکثر ${fa(mimeWordPts(T,T.mode))} امتیاز · ${fa(T.timer.dur)} ثانیه</span> <span class="badge">+${fa(c.bonus)} اگر ${T.mode===1?'کلمه':'هر سه کلمه'} تا ثانیه ${fa(c.bonusWithin)} حدس زده شود</span></p>${secret(T.words)}${!T.timer.started?'<div class="row"><button data-a="swap" data-g="mime">تعویض کلمه‌ها</button></div>':''}</div>
+ <div class="card">${timerHTML('mime',T.timer)}</div><div class="card"><div class="row">${T.ok.map((v,k)=>`<button class="good ${v?'on':''}" aria-pressed="${v}" data-a="mok" data-k="${k}" ${T.timer.started&&(v||!over)?'':'disabled'}>${v?'✅':'⬜'} کلمه ${fa(k+1)} درست</button>`).join('')}</div>
+ <div class="row"><button class="danger ${T.cheat==='cp'?'on':''}" data-a="mcheat" data-r="cp">تقلب اجراکننده</button><button class="danger ${T.cheat==='cg'?'on':''}" data-a="mcheat" data-r="cg">تقلب حدس‌زننده‌ها</button></div>
+ <h3>امتیاز این نوبت: ${fa(pts)}${bonus?' (با '+fa(bonus)+' امتیاز سرعت)':''}</h3><div class="row"><button class="pri" data-a="savemime" ${T.timer.started||T.cheat?'':'disabled'}>پایان نوبت و دیدن جدول</button><button class="danger" data-a="cancel" data-g="mime">لغو نوبت</button></div></div>`};
+
+V.quiz=()=>{const T=S.turn.quiz,c=S.cfg.quiz,P=pick.quiz;
+ const pool=S.questions.filter(q=>!S.used['q|'+q.id]&&(!P.level||q.level===P.level)&&(!P.type||q.type===P.type));
+ if(!T)return `<div class="card"><h2>🧠 سؤال چهارگزینه‌ای</h2><div class="row">${sel('quiz.level',[['','همه سطح‌ها'],...Object.entries(LV)],P.level,'سطح')}${sel('quiz.type',[['','همه موضوع‌ها'],...Object.entries(QT)],P.type,'موضوع')}</div><p>${fa(pool.length)} سؤال استفاده‌نشده</p><button class="pri" data-a="newq" ${pool.length?'':'disabled'}>انتخاب تصادفی سؤال</button><p class="mut">هر ۶ تیم هم‌زمان پاسخ می‌دهند: در پایان زمان کارت A تا D را بالا می‌برند و برگزارکننده پاسخ‌ها را وارد می‌کند.</p></div>`;
+ const q=T.q,t=T.timer,L='ABCD';
+ return `${sessionTag(T)}<div class="card"><p><span class="badge">${LV[q.level]} · ${QT[q.type]} · ${fa(c[q.level])} امتیاز</span></p>${t.started||T.done?`<div class="q ltr">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<div class="opt ${T.done&&k===q.a?'right':''}"><b>${L[k]}.</b> ${esc(o)}${T.done&&k===q.a?' ✓':''}</div>`).join('')}</div>`:'<p>با شروع زمان، سؤال نمایش داده می‌شود.</p>'}</div>
+ ${T.done?'':`<div class="card">${timerHTML('quiz',t)}</div>`}
+ <div class="card"><h3>پاسخ تیم‌ها</h3><div class="scroll"><table>${S.teams.map((_,i)=>{const a=T.ans[i];return `<tr><td class="name">${dot(i)}${tname(i)}</td><td><div class="ans">${[0,1,2,3].map(k=>`<button class="${a===k?'pri':''}" aria-pressed="${a===k}" data-a="ans" data-t="${i}" data-k="${k}" ${T.done||!t.started?'disabled':''}>${L[k]}</button>`).join('')}</div></td><td><button class="danger ${T.cheat[i]?'on':''}" data-a="qcheat" data-t="${i}" ${T.done?'disabled':''}>${T.cheat[i]?'تقلب ✓':'تقلب'}</button></td><td>${T.done?(T.cheat[i]?'۰ (تقلب)':a===q.a?'✅ +'+fa(c[q.level]):'❌ ۰'):''}</td></tr>`}).join('')}</table></div>
+ <div class="row">${T.done?'<button class="pri" data-a="cancel" data-g="quiz">سؤال بعدی</button>':`<button class="pri" data-a="reveal" ${t.started?'':'disabled'}>نمایش جواب و ثبت خودکار امتیاز</button><button class="danger" data-a="cancel" data-g="quiz">رد کردن سؤال</button>`}</div></div>`};
+
+V.penalty=()=>`<div class="card"><h2>⚠️ تخلفات و جریمه</h2><p class="mut">تقلب بازیکنان داخل بازی (صفر شدن نوبت) از صفحه همان آیتم ثبت می‌شود. این بخش برای کسر امتیاز است.</p>
+<form data-form="pen"><div class="row">${sel('x',S.teams.map((_,i)=>[i,tname(i)]),0,'تیم').replace('data-c="x"','name="team"')}<label>نوع تخلف<select name="kind"><option>کمک افراد خارج از بازی</option><option>بی‌احترامی یا بی‌نظمی</option><option>سایر</option></select></label><label>امتیاز کسرشده<input type="number" name="pts" min="1" value="${S.cfg.outside}" required></label><label>توضیح<input name="note"></label></div><button class="pri">ثبت جریمه برای جلسه ${fa(S.session)}</button></form></div>
+<div class="card"><h2>➕ اصلاح دستی امتیاز</h2><form data-form="man"><div class="row">${sel('x',S.teams.map((_,i)=>[i,tname(i)]),0,'تیم').replace('data-c="x"','name="team"')}<label>امتیاز (مثبت یا منفی)<input type="number" name="pts" required></label><label>دلیل<input name="note" required></label></div><button>ثبت اصلاح</button></form></div>
+${history(S.events.filter(e=>e.game==='penalty'||e.game==='manual'||e.violation),'تخلفات و اصلاحات ثبت‌شده')}`;
+function history(list,title){return `<div class="card"><h2>${title}</h2>${list.length?`<div class="scroll" style="max-height:420px;overflow:auto"><table><tr><th>جلسه</th><th>آیتم</th><th>تیم</th><th>شرح</th><th>امتیاز</th><th></th></tr>${list.slice().reverse().map(e=>`<tr><td>${fa(e.session)}</td><td>${GAME[e.game]}</td><td class="name">${tname(e.team)}</td><td class="name" style="unicode-bidi:plaintext">${esc(e.note)}</td><td>${fa(e.points)}</td><td><button class="danger" data-a="del" data-id="${esc(e.id)}">حذف</button></td></tr>`).join('')}</table></div>`:'<p class="mut">هنوز موردی ثبت نشده است.</p>'}</div>`}
+
+V.table=()=>{const r=totals();const done=S.events.some(e=>e.session===3);
+ return `<div class="card"><h2>جدول رتبه‌بندی</h2>${standings(true)}${done&&r.length?`<p>${r.filter(x=>x.rank===1).length>1?'⚖️ تیم‌های صدرنشین امتیاز برابر دارند.':`🏆 صدرنشین: <b>${tname(r[0].i)}</b> (پس از پایان کامل جلسه سوم قهرمان است)`}</p>`:''}</div>
+ <div class="card"><h2>نمودار پیشرفت (امتیاز تجمعی)</h2><div class="legend">${S.teams.map((_,i)=>`<span>${dot(i)}${tname(i)}</span>`).join('')}</div>${S.events.length?'<div id="chart"></div>':'<p class="mut">پس از ثبت اولین امتیاز، نمودار نمایش داده می‌شود.</p>'}</div>${history(S.events,'تاریخچه همه امتیازها')}`};
+function chart(){const el=$('#chart');if(!el)return;const last=Math.max(...S.events.map(e=>e.session));const r=totals().sort((a,b)=>a.i-b.i);
+ const data=r.map(x=>{let c=0;return [0,...x.s.slice(0,last).map(v=>c+=v)]});const all=data.flat();let lo=Math.min(0,...all),hi=Math.max(10,...all);
+ const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(k=>k*m).find(v=>v>=raw);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ const W=Math.max(320,el.clientWidth),H=320,X=k=>50+k*(W-90)/3,Y=v=>15+(hi-v)*(H-55)/(hi-lo);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="امتیاز تجمعی تیم‌ها" font-size="15">`;
+ for(let v=lo;v<=hi+step/2;v+=step)s+=`<line x1="50" x2="${W-40}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="40" y="${Y(v)+4}" text-anchor="end" fill="var(--mut)">${fa(Math.round(v))}</text>`;
+ ['شروع','جلسه ۱','جلسه ۲','جلسه ۳'].forEach((l,k)=>s+=`<text x="${X(k)}" y="${H-12}" text-anchor="middle" fill="var(--mut)" direction="rtl">${l}</text>`);
+ s+=`<line id="cross" y1="15" y2="${H-40}" stroke="var(--mut)" visibility="hidden"/>`;
+ data.forEach((d,i)=>{s+=`<polyline fill="none" stroke="var(--c${i})" stroke-width="3.5" stroke-linejoin="round" points="${d.map((v,k)=>X(k)+','+Y(v)).join(' ')}"/>`+d.map((v,k)=>`<circle cx="${X(k)}" cy="${Y(v)}" r="6" fill="var(--c${i})" stroke="var(--card)" stroke-width="2"/>`).join('')});
+ el.innerHTML=s+'</svg><div id="tip"></div>';
+ el.onpointermove=el.onpointerdown=ev=>{const b=el.getBoundingClientRect(),x=(ev.clientX-b.left)*W/b.width,k=Math.max(0,Math.min(last,Math.round((x-50)/((W-90)/3))));const c=$('#cross'),tip=$('#tip');c.setAttribute('x1',X(k));c.setAttribute('x2',X(k));c.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${k?'پس از جلسه '+fa(k):'شروع'}</b>`+data.map((d,i)=>[d[k],i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`<div>${dot(i)}${tname(i)}: ${fa(v)}</div>`).join('');tip.style.display='block';const px=X(k)*b.width/W;tip.style.left=Math.max(0,px>b.width/2?px-tip.offsetWidth-12:px+12)+'px';tip.style.top='10px'};
+ el.onpointerleave=()=>{$('#tip').style.display='none';$('#cross').setAttribute('visibility','hidden')}}
+
+const qLine=q=>[q.level,q.type,q.q.replace(/\n/g,'\\n'),...q.o,'ABCD'[q.a]].join(' | ');
+V.content=()=>{const num=(g,k,l)=>`<label>${l}<input type="number" min="${k.startsWith('t')?1:0}" data-cfg="${g}.${k}" value="${g?S.cfg[g][k]:S.cfg[k]}"></label>`;
+ return `<div class="card"><h2>🔒 کلمات (دور از دید بازیکنان ویرایش کنید)</h2><p class="mut">هر خط یک کلمه یا عبارت. کلمه استفاده‌شده دوباره انتخاب نمی‌شود.</p></div>
+ ${['draw','mime'].map(g=>`<div class="grid">${LVS.map(l=>`<div class="card"><h3>${GAME[g]} — ${LV[l]}</h3><p class="mut">${fa(S.words[g][l].filter(w=>!S.used[g+'|'+w.toLowerCase()]).length)} استفاده‌نشده از ${fa(S.words[g][l].length)}</p><textarea class="ltr" dir="ltr" data-words="${g}.${l}" aria-label="${GAME[g]} ${LV[l]}">${esc(S.words[g][l].join('\n'))}</textarea></div>`).join('')}</div>`).join('')}
+ <div class="card"><h2>سؤالات چهارگزینه‌ای (${fa(S.questions.length)})</h2><p class="mut">هر خط یک سؤال، با علامت | جدا شود: سطح | موضوع | سؤال | گزینه A | گزینه B | گزینه C | گزینه D | حرف جواب<br>سطح: easy / medium / hard — موضوع: grammar / vocab / reading — برای خط جدید داخل متن \\n بنویسید. سؤالات موجود نمونه‌اند.</p><textarea id="qbox" class="ltr" dir="ltr" style="min-height:260px;white-space:pre" aria-label="سؤالات">${esc(S.questions.map(qLine).join('\n'))}</textarea><div class="row"><button class="pri" data-a="saveq">ذخیره سؤالات</button></div></div>
+ <div class="card"><h2>تنظیم امتیاز و زمان</h2><h3>نقاشی</h3><div class="row">${num('draw','easy','آسان')}${num('draw','medium','متوسط')}${num('draw','hard','سخت')}${num('draw','time','زمان (ثانیه)')}${num('draw','bonus','جایزه سرعت')}${num('draw','bonusWithin','مهلت جایزه (ثانیه)')}</div>
+ <h3>پانتومیم</h3><div class="row">${num('mime','easy','آسان')}${num('mime','medium','متوسط')}${num('mime','hard','سخت')}${num('mime','tEasy','زمان آسان')}${num('mime','tMedium','زمان متوسط')}${num('mime','tHard','زمان سخت')}${num('mime','tripleTotal','سه‌کلمه: درصد امتیاز')}${num('mime','tripleTime','سه‌کلمه: درصد زمان')}${num('mime','bonus','جایزه سرعت')}${num('mime','bonusWithin','مهلت جایزه (ثانیه)')}</div>
+ <h3>چهارگزینه‌ای</h3><div class="row">${num('quiz','easy','آسان')}${num('quiz','medium','متوسط')}${num('quiz','hard','سخت')}${num('quiz','tEasy','زمان آسان')}${num('quiz','tMedium','زمان متوسط')}${num('quiz','tHard','زمان سخت')}</div><h3>جریمه</h3><div class="row">${num('','outside','کسر پیش‌فرض کمک بیرونی')}</div></div>`};
+
+V.data=()=>`<div class="card"><h2>💾 ذخیره و پشتیبان</h2><p>همه‌چیز خودکار ذخیره می‌شود. بعد از هر جلسه یک فایل پشتیبان هم بگیرید.</p><div class="row"><button class="pri" data-a="backup">دانلود فایل پشتیبان</button><button data-a="csv">دانلود نتایج برای اکسل (CSV)</button><button data-a="copy">کپی متن پشتیبان</button></div>
+<label>بازیابی از فایل پشتیبان<input type="file" id="file" accept=".json,application/json"></label></div><div class="card"><h2>🔄 بازنشانی</h2><p>همه امتیازها، جریمه‌ها و نوبت‌ها پاک می‌شوند و محاسبه از صفر شروع می‌شود. کلمه‌ها و سؤال‌ها دوباره قابل انتخاب می‌شوند. تیم‌ها و فهرست کلمه‌ها می‌مانند.</p><div class="row"><button class="danger" data-a="resetscore">🔄 بازنشانی (شروع از صفر)</button></div></div>
+<div class="card"><h3>فقط کلمه‌ها</h3><div class="row"><button data-a="resetused">آزاد کردن دوباره کلمه‌ها و سؤال‌ها، بدون پاک‌کردن امتیاز</button></div></div>`;
+
+const TABS={teams:'👥 تیم‌ها',draw:'🎨 نقاشی',mime:'🎭 پانتومیم',quiz:'🧠 چهارگزینه‌ای',penalty:'⚠️ جریمه',table:'📊 رتبه‌بندی',content:'📝 کلمات و سؤالات',data:'💾 ذخیره'};
+function render(){$('#session').value=S.session;$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" data-a="tab" data-k="${k}">${v}</button>`).join('');$('#app').innerHTML=V[tab]();if(tab==='table')chart();if($('#board').style.display==='block')board();status()}
+function board(){$('#board').innerHTML=`<div class="row"><h2 style="margin-inline-end:auto">🏆 جدول رتبه‌بندی</h2><button data-a="closeboard">بستن</button></div><div class="card">${standings(false)}</div>`}
+
+async function download(filename,data){try{if(window.claude){const d=await claude.use('downloads');if(d){await d.save({filename,data});return}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){ask('دانلود انجام نشد. از دکمه «کپی متن پشتیبان» استفاده کنید.')}}
+
+/* ---------- actions ---------- */
+const A={
+tab:d=>{tab=d.k;scrollTo(0,0)},
+board:()=>{$('#board').style.display='block';try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}},
+closeboard:()=>{$('#board').style.display='none';if(document.fullscreenElement)document.exitFullscreen()},
+newdraw(){const P=pick.draw;if(+P.a===+P.b)return ask('دو تیم متفاوت انتخاب کنید.');const shared=false;
+ S.turn.draw={id:uid(),session:+S.session,teams:[+P.a,+P.b],players:[+P.pa,+P.pb],shared,picks:(shared?[0]:[0,1]).map(()=>({order:shuffle([...LVS])})),res:[null,null],timer:newTimer(S.cfg.draw.time)};pick.draw={};save()},
+newmime(){const P=pick.mime;S.turn.mime={id:uid(),session:+S.session,team:+P.t,player:+P.p,mode:+P.mode,order:shuffle([...LVS])};pick.mime={mode:P.mode};save()},
+card(d){const g=d.g,T=S.turn[g];if(g==='draw'){const p=T.picks[d.s],lv=p.order[d.k],w=takeWord(g,lv);if(!w)return noWord(g,lv);p.level=lv;p.word=w}
+ else{const lv=T.order[d.k],avail=S.words.mime[lv].filter(w=>!S.used['mime|'+w.toLowerCase()]);if(avail.length<T.mode)return noWord(g,lv);T.level=lv;T.words=[];for(let i=0;i<T.mode;i++)T.words.push(takeWord(g,lv));T.ok=T.words.map(()=>false);T.okAt=T.words.map(()=>0);const c=S.cfg.mime;T.timer=newTimer(Math.round(c['t'+cap(lv)]*(T.mode===3?c.tripleTime/100:1)))}save()},
+swap(d){const g=d.g,T=S.turn[g];if(g==='draw'){const p=T.picks[d.s],w=takeWord(g,p.level);if(!w)return noWord(g,p.level);p.word=w}else{if(S.words.mime[T.level].filter(w=>!S.used['mime|'+w.toLowerCase()]).length<T.mode)return noWord(g,T.level);T.words=T.words.map(()=>takeWord(g,T.level))}save()},
+start:d=>{tstart(S.turn[d.g].timer);save()},pause:d=>{tpause(S.turn[d.g].timer);save()},
+guess(d){const T=S.turn.draw,t=T.timer,l=left(t);if(!t.started||l<=0)return;const c=S.cfg.draw,sec=Math.max(0,t.dur-l/1000),lv=T.picks[T.shared?0:d.k].level,b=sec<=c.bonusWithin?c.bonus:0;
+ T.res[d.k]={points:c[lv]+b,label:`درست در ${fa(Math.ceil(sec))} ثانیه${b?' (با جایزه سرعت)':''}`};beep(1000,.2);if(T.res.every(Boolean))tpause(t);syncDraw();save()},
+dres(d){const T=S.turn.draw;T.res[d.k]={points:0,label:{fail:'حدس نزدند',cp:'تقلب نقاش',cg:'تقلب حدس‌زننده‌ها'}[d.r],violation:d.r!=='fail'};if(T.res.every(Boolean))tpause(T.timer);syncDraw();save()},
+undo:d=>{S.turn.draw.res[d.k]=null;syncDraw();save()},
+savedraw(){const T=S.turn.draw;if(!T||!T.res.every(Boolean))return;syncDraw();S.turn.draw=null;save();tab='table'},
+mok:d=>{const T=S.turn.mime,l=left(T.timer);if(!T.ok[d.k]&&l<=0)return;T.ok[d.k]=!T.ok[d.k];T.okAt[d.k]=T.timer.dur-l/1000;if(T.ok.every(Boolean))tpause(T.timer);syncMime();save()},
+mcheat:d=>{const T=S.turn.mime;T.cheat=T.cheat===d.r?null:d.r;if(T.cheat)tpause(T.timer);syncMime();save()},
+savemime(){const T=S.turn.mime;if(!T)return;tpause(T.timer);syncMime();if(!S.events.some(e=>e.id===T.id))upsert(T.id,{session:T.session,game:'mime',team:T.team,player:T.player,turn:T.id,points:0,note:`${T.words.join(', ')} (${LV[T.level]}) — حدس نزدند`});S.turn.mime=null;save();tab='table'},
+newq(){const P=pick.quiz,pool=S.questions.filter(q=>!S.used['q|'+q.id]&&(!P.level||q.level===P.level)&&(!P.type||q.type===P.type));if(!pool.length)return;const q=pool[rnd(pool.length)];S.used['q|'+q.id]=1;S.turn.quiz={id:uid(),session:+S.session,q,ans:{},cheat:{},done:false,timer:newTimer(S.cfg.quiz['t'+cap(q.level)])};save()},
+ans:d=>{const a=S.turn.quiz.ans;if(a[d.t]===+d.k)delete a[d.t];else a[d.t]=+d.k;save()},
+qcheat:d=>{const c=S.turn.quiz.cheat;c[d.t]=!c[d.t];save()},
+reveal(){const T=S.turn.quiz;if(!T||T.done)return;const go=()=>{if(T.done)return;tpause(T.timer);T.done=true;S.teams.forEach((_,i)=>{const a=T.ans[i],ok=a===T.q.a&&!T.cheat[i];S.events.push({id:uid(),ts:Date.now(),session:T.session,game:'quiz',team:i,turn:T.id,violation:!!T.cheat[i],points:ok?S.cfg.quiz[T.q.level]:0,note:`${T.q.q.slice(0,40)} — ${T.cheat[i]?'تقلب':a===undefined?'بدون پاسخ':'پاسخ '+'ABCD'[a]}`})});save();render()};
+ const miss=S.teams.filter((_,i)=>T.ans[i]===undefined&&!T.cheat[i]).length;miss?ask(`پاسخ ${fa(miss)} تیم وارد نشده و صفر ثبت می‌شود. ادامه می‌دهید؟`,go):go()},
+cancel(d){const T=S.turn[d.g];const go=()=>{if(d.g!=='quiz'&&T)S.events=S.events.filter(e=>e.turn!==T.id);S.turn[d.g]=null;save();render()};T&&T.done?go():ask('این نوبت لغو شود و امتیاز آن حذف شود؟ کلمه یا سؤال آن استفاده‌شده می‌ماند.',go)},
+del(d){ask('این امتیاز حذف شود؟',()=>{const D=S.turn.draw,M=S.turn.mime;if(D)D.res.forEach((r,k)=>{if(d.id===D.id+'-'+k)D.res[k]=null});if(M&&d.id===M.id)S.turn.mime=null;S.events=S.events.filter(e=>e.id!==d.id);save();render()})},
+saveq(){const out=[],bad=[];$('#qbox').value.split('\n').forEach((line,n)=>{if(!line.trim())return;const p=line.split('|').map(s=>s.trim()),a='ABCD'.indexOf((p[7]||'').toUpperCase());
+  if(p.length!==8||!LV[p[0]]||!QT[p[1]]||p.slice(2,7).some(x=>!x)||p[7].length!==1||a<0)return bad.push(n+1);const text=p[2].replace(/\\n/g,'\n');const old=S.questions.find(q=>q.q===text);out.push({id:old?old.id:uid(),level:p[0],type:p[1],q:text,o:p.slice(3,7),a})});
+ if(bad.length)return ask('ذخیره نشد. این خط‌ها قالب درست ندارند: '+bad.map(fa).join('، '));S.questions=out;save();render();ask(fa(out.length)+' سؤال ذخیره شد.')},
+backup:()=>download('language-league-backup.json',JSON.stringify(S,null,1)),
+csv(){const cell=v=>{let s=String(v);if(typeof v==='string'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const rows=[['رتبه','تیم','جلسه ۱','جلسه ۲','جلسه ۳','مجموع'],...totals().map(x=>[x.rank,S.teams[x.i].name,...x.s,x.total]),[],['جلسه','آیتم','تیم','امتیاز','شرح'],...S.events.map(e=>[e.session,GAME[e.game],S.teams[e.team].name,e.points,e.note])];download('language-league-results.csv','﻿'+rows.map(r=>r.map(cell).join(',')).join('\r\n'))},
+copy(){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>ask('متن پشتیبان کپی شد.')).catch(()=>ask('کپی انجام نشد. فایل پشتیبان را دانلود کنید.'))},
+resetused:()=>ask('همه کلمات و سؤالات دوباره قابل انتخاب شوند؟',()=>{S.used={};save();render()}),
+resetscore:()=>ask('همه امتیازها پاک شوند؟ تیم‌ها و کلمات می‌مانند. این کار برگشت ندارد.',()=>{S.events=[];S.used={};S.turn={draw:null,mime:null,quiz:null};S.session=1;pick.draw={};pick.mime={};stopMusic();save();render();ask('بازنشانی انجام شد. همه امتیازها صفر هستند.')})
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;unlockAudio();A[b.dataset.a](b.dataset);if(b.dataset.a!=='saveq')render()});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
+ if(el.id==='session'){S.session=+el.value;pick.draw={};pick.mime={};save();render()}
+ else if(d.c&&d.c!=='x'){const [g,k]=d.c.split('.');pick[g][k]=el.value;if(g==='draw'&&k==='a')delete pick.draw.pa;if(g==='draw'&&k==='b')delete pick.draw.pb;if(g==='mime'&&k==='t')delete pick.mime.p;render()}
+ else if(d.cfg){const [g,k]=d.cfg.split('.'),o=g?S.cfg[g]:S.cfg,v=Number(el.value);if(el.value!==''&&v>=Number(el.min)){o[k]=v;save()}else el.value=o[k]}
+ else if(el.id==='file'&&el.files[0]){el.files[0].text().then(t=>{const x=JSON.parse(t);if(!x.teams||x.teams.length!==6||!Array.isArray(x.events)||!x.words||!x.cfg||!x.questions||!x.used||!x.turn||x.events.some(v=>typeof v.points!=='number'||!(v.team>=0&&v.team<6)||![1,2,3].includes(v.session)||!GAME[v.game]))throw 0;ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟',()=>{x.session=[1,2,3].includes(x.session)?x.session:1;S=x;migrate();syncDraw();syncMime();save();render()})}).catch(()=>ask('این فایل پشتیبان معتبر نیست.'));el.value=''}});
+document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
+ if(d.team!==undefined){const t=S.teams[d.team];d.p!==undefined?t.players[d.p]=el.value:t.name=el.value;save()}
+ else if(d.words){const [g,l]=d.words.split('.');S.words[g][l]=[...new Set(el.value.split('\n').map(s=>s.trim()).filter(Boolean))];save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),p=Math.round(Number(v.pts));if(!p)return;
+ if(f.dataset.form==='pen')add('penalty',v.team,-Math.abs(p),v.kind+(v.note?' — '+v.note:''));else add('manual',v.team,p,v.note);save();render()});
+let held=null;
+const hide=()=>{if(held){held.el.innerHTML=held.html;held=null}};
+function show(el){if(held)return;held={el,html:el.innerHTML};el.innerHTML=el.dataset.secret.split('\n').map(w=>`<b>${esc(w)}</b>`).join('')}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-secret]');if(el)show(el)});
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,hide));
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.dataset?.secret){e.preventDefault();show(e.target)}});
+document.addEventListener('keyup',hide);document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-secret]'))e.preventDefault()});
+syncDraw();syncMime();
+render();
+</script>
+</body>
+</html>
